@@ -7,10 +7,10 @@
     "badges": 3,
     "league": "silver",
     "level": 4,
-    "points": 1434,
+    "points": 1450,
     "rank": "Top 25%",
     "rooms": 22,
-    "streak": 8
+    "streak": 9
   },
   "fields": [
     {
@@ -49,5 +49,5 @@
       "kind": "text"
     }
   ],
-  "syncedAt": "2026-12-01T19:31:49.295Z"
+  "syncedAt": "2026-12-01T22:23:29.522Z"
 }
