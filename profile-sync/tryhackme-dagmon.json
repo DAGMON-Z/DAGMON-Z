@@ -6,8 +6,8 @@
   "stats": {
     "badges": 4,
     "league": "gold",
-    "level": 4,
-    "points": 1498,
+    "level": 5,
+    "points": 1514,
     "rank": "Top 25%",
     "rooms": 23,
     "streak": 9
@@ -49,5 +49,5 @@
       "kind": "text"
     }
   ],
-  "syncedAt": "2026-12-02T21:07:05.953Z"
+  "syncedAt": "2026-12-02T21:09:06.073Z"
 }
