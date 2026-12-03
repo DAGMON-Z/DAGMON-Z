@@ -7,9 +7,9 @@
     "badges": 6,
     "league": "gold",
     "level": 5,
-    "points": 1874,
-    "rank": "Top 25%",
-    "rooms": 27,
+    "points": 1906,
+    "rank": "Top 20%",
+    "rooms": 28,
     "streak": 10
   },
   "fields": [
@@ -49,5 +49,5 @@
       "kind": "text"
     }
   ],
-  "syncedAt": "2026-12-03T04:28:36.376Z"
+  "syncedAt": "2026-12-03T04:30:22.025Z"
 }
