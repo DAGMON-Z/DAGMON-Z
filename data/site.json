@@ -1,6 +1,18 @@
 {
- "generated": 1796435828,
+ "generated": 1796441979,
  "projects": [
+  {
+   "name": "ghostwire",
+   "desc": "A fast VPN that hides in plain sight. Hysteria2 + Reality, auto-switching, one-button apps.",
+   "url": "https://github.com/DAGMON-Z/ghostwire",
+   "homepage": "",
+   "stars": 0,
+   "langs": [
+    "Python",
+    "Rust",
+    "Shell"
+   ]
+  },
   {
    "name": "neon-arch",
    "desc": "Neon Arch: a beginner-friendly Arch Linux + Hyprland setup with a Tokyo Night theme, one-command install, and a competitive programming workflow in Neovim.",
@@ -77,8 +89,8 @@
    "badgesNumber": 6,
    "totalPoints": 2658,
    "leagueTier": "gold",
-   "streak": 11,
-   "synced": 1796418851
+   "streak": 12,
+   "synced": 1796441951
   },
   "url": "https://tryhackme.com/p/DAGMON",
   "badge": "https://raw.githubusercontent.com/DAGMON-Z/DAGMON-Z/main/assets/thm-badge.png"
