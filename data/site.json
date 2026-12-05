@@ -1,15 +1,15 @@
 {
- "generated": 1796443853,
+ "generated": 1796464746,
  "projects": [
   {
    "name": "ghostwire",
-   "desc": "A fast VPN that hides in plain sight. Hysteria2 + Reality, auto-switching, one-button apps.",
+   "desc": "The fastest free VPN, built for privacy. No account, no trackers. Hysteria2 + Reality, auto-switching.",
    "url": "https://github.com/DAGMON-Z/ghostwire",
-   "homepage": "",
+   "homepage": "https://ghostwire-29g.pages.dev/#",
    "stars": 0,
    "langs": [
+    "JavaScript",
     "Python",
-    "Rust",
     "Shell"
    ]
   },
