@@ -7,9 +7,9 @@
     "badges": 8,
     "league": "platinum",
     "level": 7,
-    "points": 3750,
+    "points": 3766,
     "rank": "Top 15%",
-    "rooms": 49,
+    "rooms": 50,
     "streak": 18
   },
   "fields": [
@@ -49,5 +49,5 @@
       "kind": "text"
     }
   ],
-  "syncedAt": "2026-12-12T01:06:08.226Z"
+  "syncedAt": "2026-12-12T01:08:08.274Z"
 }
