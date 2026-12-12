@@ -1,5 +1,5 @@
 {
- "generated": 1797037595,
+ "generated": 1797037711,
  "projects": [
   {
    "name": "ghostwire",
@@ -85,12 +85,12 @@
    "level": 7,
    "rank": "Top 15%",
    "topPercentage": 15,
-   "completedRoomsNumber": 49,
+   "completedRoomsNumber": 50,
    "badgesNumber": 8,
-   "totalPoints": 3750,
+   "totalPoints": 3766,
    "leagueTier": "platinum",
    "streak": 18,
-   "synced": 1797037568
+   "synced": 1797037688
   },
   "url": "https://tryhackme.com/p/DAGMON",
   "badge": "https://raw.githubusercontent.com/DAGMON-Z/DAGMON-Z/main/assets/thm-badge.png"
