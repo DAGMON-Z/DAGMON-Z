@@ -1,5 +1,5 @@
 {
- "generated": 1797319763,
+ "generated": 1797390228,
  "projects": [
   {
    "name": "ghostwire",
@@ -64,15 +64,16 @@
  ],
  "cf": {
   "handle": "DAGMON",
-  "rating": 813,
+  "rating": 874,
   "rank": "newbie",
-  "max": 813,
-  "contests": 4,
+  "max": 874,
+  "contests": 5,
   "history": [
    365,
    600,
    770,
-   813
+   813,
+   874
   ],
   "solved": 229
  },
