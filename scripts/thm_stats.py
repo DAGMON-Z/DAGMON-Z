@@ -23,8 +23,11 @@ def load(user):
     s = data.get("stats") or {}
     rank = s.get("rank")
     top = None
-    if isinstance(rank, str):  # "Top 45%"
-        m = re.search(r"(\d+(?:\.\d+)?)\s*%", rank)
+    # "Top 45%" as the rank (outside the top 10%), or the Profile Sync "top"
+    # field next to an exact rank (inside the top 10%: #301,341 · top 8%)
+    text = rank if isinstance(rank, str) else s.get("top")
+    if isinstance(text, str):
+        m = re.search(r"(\d+(?:\.\d+)?)\s*%", text)
         top = float(m.group(1)) if m else None
         top = int(top) if top is not None and top.is_integer() else top
     synced = None

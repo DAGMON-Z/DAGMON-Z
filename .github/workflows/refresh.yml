@@ -30,29 +30,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main        # the newest main, not the commit that started this run
           fetch-depth: 0   # full history: the live capture reads past stats from it
 
-      - name: Rebuild profile
+      # Build, commit, push. If something else (the Profile Sync extension, or
+      # the run before this one) pushed meanwhile, the push is refused. The
+      # files here are all generated, so instead of merging them: take the
+      # newest main and build again (a merge can't settle two runs renaming
+      # the same picture, which failed this workflow before).
+      - name: Rebuild profile and push
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/build.sh
-
-      - name: Commit if anything changed
         run: |
-          git add README.md assets data/site.json
-          if git diff --cached --quiet; then
-            echo "nothing changed"
-          else
-            git config user.name  "dagmon-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: refresh profile"
-            # Something else (e.g. the Profile Sync extension) may have pushed
-            # meanwhile: put this commit on top of it and try again. On a clash
-            # in generated files, the ones just built win ("theirs" while rebasing).
-            for i in 1 2 3; do
-              git push && exit 0
-              sleep $((i * 3))
-              git pull --rebase -X theirs origin main
-            done
-            exit 1
-          fi
+          git config user.name  "dagmon-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            bash scripts/build.sh
+            git add README.md assets data/site.json
+            if git diff --cached --quiet; then
+              echo "nothing changed"
+              exit 0
+            fi
+            git commit -q -m "chore: refresh profile"
+            git push && exit 0
+            echo "main moved on, building again from the newest version"
+            sleep $((i * 3))
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            git clean -fdq assets   # pictures the refused attempt made
+          done
+          exit 1
