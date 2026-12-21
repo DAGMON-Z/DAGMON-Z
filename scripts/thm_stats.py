@@ -36,7 +36,19 @@ def load(user):
             synced = calendar.timegm(time.strptime(data["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))
         except ValueError:
             pass
+    # Rank and Top are ticked in Profile Sync (Settings -> Tracked -> Numbers).
+    # Only those two choices are used here; the card's other numbers stay.
+    hide = []
+    try:
+        settings = json.loads(Path("profile-sync/settings.json").read_text())
+        for t in settings.get("trackers", []):
+            if t.get("platform") == "tryhackme" and str(t.get("username", "")).lower() == user.lower():
+                hide = t.get("hide") or []
+    except (OSError, ValueError, AttributeError):
+        pass
     stats = {
+        "showRank": "rank" not in hide,
+        "showTop": "top" not in hide,
         "username": data.get("title") or user,
         "level": s.get("level"),
         "rank": rank,

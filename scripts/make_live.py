@@ -93,20 +93,26 @@ def num(v):
 def badge_card():
     lvl = stats.get("level")
     cx, cy = 24 + 42, BY + BH // 2
-    # rank is a number (#98,321), or text like "Top 90%" for newer accounts
+    # rank is a number (#98,321) inside the top 10%, or text like "Top 90%"
+    # outside it. Profile Sync's Rank and Top choices pick what shows:
+    # "#301,341 · top 8%", only "#301,341", or only "top 8%".
     rank, top = stats.get("rank"), stats.get("topPercentage")
-    if isinstance(rank, str):
-        rank_txt, top = escape(rank.lower()), ""
+    show_rank, show_top = stats.get("showRank", True), stats.get("showTop", True)
+    top_txt = f"top {top}%" if isinstance(top, (int, float)) else ""
+    if isinstance(rank, str):  # rank and top are the same text
+        rank_txt, top = (escape(rank.lower()) if show_rank or show_top else ""), ""
+    elif not show_rank:
+        rank_txt, top = (top_txt if show_top else ""), ""
     else:
         rank_txt = f"#{num(rank)}"
-        top = f" · top {top}%" if isinstance(top, (int, float)) else ""
+        top = f" · {top_txt}" if show_top and top_txt else ""
     league = stats.get("leagueTier")
     league = f' <tspan fill="#565f89">· {escape(str(league).lower())} league</tspan>' if league else ""
     streak = stats.get("streak")
     streak = f"   🔥 {num(streak)}" if isinstance(streak, (int, float)) else ""
     rows = [
         (14.5, f'<tspan fill="#c0caf5" font-weight="bold">{escape(str(stats.get("username", user)))}</tspan>{league}'),
-        (13, f'<tspan fill="#e0af68">🏆 {rank_txt}</tspan><tspan fill="#565f89">{top}</tspan>'),
+        (13, f'<tspan fill="#e0af68">🏆 {rank_txt}</tspan><tspan fill="#565f89">{top}</tspan>' if rank_txt else ""),
         (13, f'🚪 {num(stats.get("completedRoomsNumber"))} rooms   🏅 {num(stats.get("badgesNumber"))}{streak}'),
     ]
     g = (f'<rect x="24" y="{BY}" width="{BW}" height="{BH}" rx="10" fill="#16161e" stroke="#9ece6a" stroke-opacity=".45"/>'
