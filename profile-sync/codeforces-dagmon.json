@@ -6,9 +6,9 @@
   "stats": {
     "contribution": 0,
     "maxRank": "Newbie",
-    "maxRating": 874,
+    "maxRating": 982,
     "rank": "Newbie",
-    "rating": 874,
+    "rating": 982,
     "solved": 252
   },
   "fields": [
@@ -43,5 +43,5 @@
       "kind": "number"
     }
   ],
-  "syncedAt": "2026-12-22T17:50:50.405Z"
+  "syncedAt": "2026-12-22T23:16:20.660Z"
 }
