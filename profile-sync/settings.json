@@ -1,7 +1,7 @@
 {
   "app": "profile-sync",
   "version": 1,
-  "updatedAt": 1797878898611,
+  "updatedAt": 1797933659797,
   "checkEvery": 5,
   "autoAccounts": true,
   "github": {
@@ -34,8 +34,7 @@
         "points",
         "badges",
         "streak",
-        "league",
-        "rank"
+        "league"
       ]
     }
   ]
