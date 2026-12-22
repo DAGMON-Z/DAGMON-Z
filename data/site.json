@@ -1,5 +1,5 @@
 {
- "generated": 1797926178,
+ "generated": 1797933692,
  "projects": [
   {
    "name": "profile-sync",
@@ -82,7 +82,7 @@
   "path": "Red Teamer",
   "privilege": "guest",
   "stats": {
-   "showRank": false,
+   "showRank": true,
    "showTop": true,
    "username": "DAGMON",
    "level": 8,
