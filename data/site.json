@@ -1,5 +1,5 @@
 {
- "generated": 1798035383,
+ "generated": 1798054503,
  "projects": [
   {
    "name": "profile-sync",
@@ -87,14 +87,13 @@
    "showTop": true,
    "username": "DAGMON",
    "level": 8,
-   "rank": "Top 15%",
-   "topPercentage": 15,
+   "rank": 300348,
    "completedRoomsNumber": 56,
    "badgesNumber": 9,
    "totalPoints": 4286,
    "leagueTier": "platinum",
    "streak": 26,
-   "synced": 1797939034
+   "synced": 1798054471
   },
   "url": "https://tryhackme.com/p/DAGMON",
   "badge": "https://raw.githubusercontent.com/DAGMON-Z/DAGMON-Z/main/assets/thm-badge.png"
