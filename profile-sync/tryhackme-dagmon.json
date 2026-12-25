@@ -24,6 +24,11 @@
       "kind": "rank"
     },
     {
+      "key": "top",
+      "label": "Top",
+      "kind": "text"
+    },
+    {
       "key": "rooms",
       "label": "Rooms",
       "kind": "number"
