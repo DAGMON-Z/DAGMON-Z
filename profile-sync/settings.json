@@ -1,7 +1,7 @@
 {
   "app": "profile-sync",
   "version": 1,
-  "updatedAt": 1797933659761,
+  "updatedAt": 1798242898850,
   "checkEvery": 5,
   "autoAccounts": true,
   "github": {
@@ -31,6 +31,7 @@
       "auto": true,
       "hide": [
         "level",
+        "rank",
         "points",
         "badges",
         "streak",
