@@ -12,7 +12,7 @@
       "rating": 1006,
       "solved": 262
     },
-    "syncedAt": "2026-12-27T01:40:59.493Z"
+    "syncedAt": "2026-12-27T19:55:51.411Z"
   },
   {
     "id": "tryhackme-dagmon",
@@ -26,8 +26,9 @@
       "points": 4406,
       "rank": "Top 15%",
       "rooms": 57,
-      "streak": 28
+      "streak": 28,
+      "top": "Top 15%"
     },
-    "syncedAt": "2026-12-26T23:28:45.726Z"
+    "syncedAt": "2026-12-26T15:01:38.189Z"
   }
 ]
