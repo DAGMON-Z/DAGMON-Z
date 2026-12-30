@@ -1,5 +1,5 @@
 {
- "generated": 1798600627,
+ "generated": 1798600747,
  "projects": [
   {
    "name": "neon-arch",
@@ -88,13 +88,13 @@
    "showTop": true,
    "username": "DAGMON",
    "level": 8,
-   "rank": 287913,
-   "completedRoomsNumber": 58,
+   "rank": 286975,
+   "completedRoomsNumber": 59,
    "badgesNumber": 10,
-   "totalPoints": 4510,
+   "totalPoints": 4526,
    "leagueTier": "platinum",
    "streak": 30,
-   "synced": 1798600577
+   "synced": 1798600719
   },
   "url": "https://tryhackme.com/p/DAGMON",
   "badge": "https://raw.githubusercontent.com/DAGMON-Z/DAGMON-Z/main/assets/thm-badge.png"
