@@ -1,5 +1,5 @@
 {
- "generated": 1798761628,
+ "generated": 1798761991,
  "projects": [
   {
    "name": "neon-arch",
@@ -84,7 +84,7 @@
   "path": "Red Teamer",
   "privilege": "guest",
   "stats": {
-   "showRank": false,
+   "showRank": true,
    "showTop": true,
    "username": "DAGMON",
    "level": 8,
