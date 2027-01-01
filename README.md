@@ -10,18 +10,18 @@
 
 <!-- projects:start -->
 <p align="center">
-<a href="https://github.com/DAGMON-Z/ghostwire"><img src="assets/v/proj-ghostwire-7e14f2c34f.svg" width="49%" alt="ghostwire"></a>
-<a href="https://github.com/DAGMON-Z/profile-sync"><img src="assets/v/proj-profile-sync-6fe0ceb6c4.svg" width="49%" alt="profile-sync"></a>
+<a href="https://github.com/DAGMON-Z/cmdnote"><img src="assets/v/proj-cmdnote-db2df94b71.svg" width="49%" alt="cmdnote"></a>
+<a href="https://github.com/DAGMON-Z/ghostwire"><img src="assets/v/proj-ghostwire-9fc5a78bd9.svg" width="49%" alt="ghostwire"></a>
 </p>
 <!-- projects:end -->
 
 ### 🏁 Competitive programming · 🛡️ Pentesting
 
-<p align="center"><img src="assets/v/stats-ad0b8821db.svg" width="100%" alt="Codeforces rating, rating history and all-time solved problems, and the live TryHackMe badge with a privilege ladder toward Red Teamer"></p>
+<p align="center"><img src="assets/v/stats-753c902cee.svg" width="100%" alt="Codeforces rating, rating history and all-time solved problems, and the live TryHackMe badge with a privilege ladder toward Red Teamer"></p>
 
 ### 📡 Live capture of my activity
 
-<p align="center"><img src="assets/v/capture-2ba6358883.svg" width="100%" alt="recent GitHub and Codeforces activity as packets"></p>
+<p align="center"><img src="assets/v/capture-b591c37312.svg" width="100%" alt="recent GitHub and Codeforces activity as packets"></p>
 
 ### 🚩 Profile CTF: port 31337 was filtered for a reason
 

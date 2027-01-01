@@ -1,15 +1,13 @@
 {
- "generated": 1798762011,
+ "generated": 1798763493,
  "projects": [
   {
-   "name": "neon-arch",
-   "desc": "Neon Arch: a beginner-friendly Arch Linux + Hyprland setup with a Tokyo Night theme, one-command install, and a competitive programming workflow in Neovim.",
-   "url": "https://github.com/DAGMON-Z/neon-arch",
+   "name": "cmdnote",
+   "desc": "Save commands to your Obsidian vault with a hotkey popup. For Linux, Windows and macOS.",
+   "url": "https://github.com/DAGMON-Z/cmdnote",
    "homepage": "",
    "stars": 0,
    "langs": [
-    "Shell",
-    "Lua",
     "Python"
    ]
   },
@@ -23,6 +21,18 @@
     "JavaScript",
     "HTML",
     "CSS"
+   ]
+  },
+  {
+   "name": "neon-arch",
+   "desc": "Neon Arch: a beginner-friendly Arch Linux + Hyprland setup with a Tokyo Night theme, one-command install, and a competitive programming workflow in Neovim.",
+   "url": "https://github.com/DAGMON-Z/neon-arch",
+   "homepage": "",
+   "stars": 0,
+   "langs": [
+    "Shell",
+    "Lua",
+    "Python"
    ]
   },
   {
@@ -84,11 +94,10 @@
   "path": "Red Teamer",
   "privilege": "guest",
   "stats": {
-   "showRank": true,
-   "showTop": true,
    "username": "DAGMON",
    "level": 8,
-   "rank": 260754,
+   "rank": "Top 10%",
+   "topPercentage": 10,
    "completedRoomsNumber": 67,
    "badgesNumber": 10,
    "totalPoints": 5012,
