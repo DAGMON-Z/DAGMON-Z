@@ -10,7 +10,7 @@
 
 <!-- projects:start -->
 <p align="center">
-<a href="https://github.com/DAGMON-Z/ghostwire"><img src="assets/v/proj-ghostwire-5c46c69e29.svg" width="49%" alt="ghostwire"></a>
+<a href="https://github.com/DAGMON-Z/ghostwire"><img src="assets/v/proj-ghostwire-7e14f2c34f.svg" width="49%" alt="ghostwire"></a>
 <a href="https://github.com/DAGMON-Z/profile-sync"><img src="assets/v/proj-profile-sync-6fe0ceb6c4.svg" width="49%" alt="profile-sync"></a>
 </p>
 <!-- projects:end -->
@@ -21,7 +21,7 @@
 
 ### 📡 Live capture of my activity
 
-<p align="center"><img src="assets/v/capture-e808b38850.svg" width="100%" alt="recent GitHub and Codeforces activity as packets"></p>
+<p align="center"><img src="assets/v/capture-2ba6358883.svg" width="100%" alt="recent GitHub and Codeforces activity as packets"></p>
 
 ### 🚩 Profile CTF: port 31337 was filtered for a reason
 

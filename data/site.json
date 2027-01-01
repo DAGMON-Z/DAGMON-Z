@@ -1,5 +1,5 @@
 {
- "generated": 1798751972,
+ "generated": 1798761628,
  "projects": [
   {
    "name": "neon-arch",
@@ -30,7 +30,7 @@
    "desc": "The fastest free VPN, built for privacy. No account, no trackers. Hysteria2 + Reality, auto-switching.",
    "url": "https://github.com/DAGMON-Z/ghostwire",
    "homepage": "https://ghostwire-29g.pages.dev/#",
-   "stars": 0,
+   "stars": 1,
    "langs": [
     "JavaScript",
     "Python",
