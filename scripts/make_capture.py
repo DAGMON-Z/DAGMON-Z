@@ -72,6 +72,8 @@ cf_rows = sorted(((t, ME, "codeforces", "SOLVED", "#9ece6a", info) for t, info i
 import re
 import subprocess
 
+import thm_stats
+
 HIDE = {"level"}                       # never shown
 HIDE_PER_SITE = {"codeforces": {"solved", "contribution", "maxRank", "maxRating"}, "tryhackme": {"points", "badges", "streak", "league"}}  # solved problems already appear by name
 
@@ -146,11 +148,16 @@ for path in sorted(Path("profile-sync").glob("*.json")):
         except ValueError:
             continue
     prev = {}
+    last_top = None     # TryHackMe: the last percentage
     last_solved = None  # (time, count): the last version that had the count
     for i, (when, doc) in enumerate(versions):
         when += timedelta(microseconds=i)  # same-second saves keep their order
         stats, fields = doc.get("stats") or {}, doc.get("fields")
         site = str(doc.get("site", path.stem.split("-")[0]))
+        # TryHackMe's rank is always shown as "Top 9%", never as a place
+        if site.lower() == "tryhackme" and stats.get("rank") is not None:
+            last_top = thm_stats.top_of(stats, last_top)
+            stats = {k: v for k, v in stats.items() if k != "top"} | {"rank": f"Top {last_top}%"}
         # (a repeated count may be the old value carried over, so the window
         # starts where the count last changed)
         if site.lower() == "codeforces" and isinstance(stats.get("solved"), int):

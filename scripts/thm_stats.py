@@ -8,8 +8,48 @@ only the settings (user, path, privilege).
 import calendar
 import json
 import re
+import subprocess
 import time
 from pathlib import Path
+
+
+def percent(text):
+    """9 from "Top 9%", None from anything else"""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*%", text) if isinstance(text, str) else None
+    n = float(m.group(1)) if m else None
+    return int(n) if n is not None and n.is_integer() else n
+
+
+def top_of(stats, last=None):
+    """The rank is always a percentage here, never a place (260754).
+
+    Profile Sync sends "Top 9%" from 1.0.4. An older copy still sends the
+    place, which TryHackMe only gives inside the top 10%: then it's the last
+    known percentage in there, or else 10.
+    """
+    n = percent(stats.get("rank"))
+    if n is None:
+        n = percent(stats.get("top"))
+    if n is None and stats.get("rank") is not None:
+        n = last if last is not None and last <= 10 else 10
+    return n
+
+
+def last_known(path):
+    """The newest percentage in the file's earlier versions"""
+    def git(*args):
+        r = subprocess.run(["git", *args], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else ""
+    for sha in git("log", "-n", "200", "--format=%H", "--", str(path)).split():
+        try:
+            s = json.loads(git("show", f"{sha}:{path}")).get("stats") or {}
+        except ValueError:
+            continue
+        for key in ("rank", "top"):
+            n = percent(s.get(key))
+            if n is not None and n <= 10:
+                return n
+    return None
 
 
 def load(user):
@@ -21,37 +61,19 @@ def load(user):
     except ValueError:
         return {}
     s = data.get("stats") or {}
-    rank = s.get("rank")
-    top = None
-    # "Top 45%" as the rank (outside the top 10%), or the Profile Sync "top"
-    # field next to an exact rank (inside the top 10%: #301,341 · top 8%)
-    text = rank if isinstance(rank, str) else s.get("top")
-    if isinstance(text, str):
-        m = re.search(r"(\d+(?:\.\d+)?)\s*%", text)
-        top = float(m.group(1)) if m else None
-        top = int(top) if top is not None and top.is_integer() else top
+    top = top_of(s)
+    if s.get("rank") is not None and percent(s.get("rank")) is None and percent(s.get("top")) is None:
+        top = top_of(s, last_known(path))
     synced = None
     if data.get("syncedAt"):
         try:
             synced = calendar.timegm(time.strptime(data["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))
         except ValueError:
             pass
-    # Rank and Top are ticked in Profile Sync (Settings -> Tracked -> Numbers).
-    # Only those two choices are used here; the card's other numbers stay.
-    hide = []
-    try:
-        settings = json.loads(Path("profile-sync/settings.json").read_text())
-        for t in settings.get("trackers", []):
-            if t.get("platform") == "tryhackme" and str(t.get("username", "")).lower() == user.lower():
-                hide = t.get("hide") or []
-    except (OSError, ValueError, AttributeError):
-        pass
     stats = {
-        "showRank": "rank" not in hide,
-        "showTop": "top" not in hide,
         "username": data.get("title") or user,
         "level": s.get("level"),
-        "rank": rank,
+        "rank": f"Top {top}%" if top is not None else None,
         "topPercentage": top,
         "completedRoomsNumber": s.get("rooms"),
         "badgesNumber": s.get("badges"),
