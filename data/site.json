@@ -1,5 +1,5 @@
 {
- "generated": 1798813622,
+ "generated": 1798814274,
  "projects": [
   {
    "name": "cmdnote",
@@ -96,14 +96,14 @@
   "stats": {
    "username": "DAGMON",
    "level": 8,
-   "rank": "Top 10%",
-   "topPercentage": 10,
+   "rank": "Top 9%",
+   "topPercentage": 9,
    "completedRoomsNumber": 67,
    "badgesNumber": 10,
    "totalPoints": 5012,
    "leagueTier": "platinum",
    "streak": 31,
-   "synced": 1798751941
+   "synced": 1798813726
   },
   "url": "https://tryhackme.com/p/DAGMON",
   "badge": "https://raw.githubusercontent.com/DAGMON-Z/DAGMON-Z/main/assets/thm-badge.png"
